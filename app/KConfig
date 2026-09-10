@@ -1,0 +1,59 @@
+menuconfig LED_SUBSYSTEM
+    bool "LED Subsystem"
+    default y
+
+if LED_SUBSYSTEM
+
+choice
+    prompt "LED blink sleep time"
+    default BLINK_SLEEP_250MS
+
+config BLINK_SLEEP_250MS
+    bool "250ms (Fast)"
+
+config BLINK_SLEEP_1000MS
+    bool "1s (Normal)"
+    
+config BLINK_SLEEP_2000MS
+    bool "2000s (Slow)"
+
+endchoice
+
+config BLINK_SLEEP_TIME_MS
+    int
+    default 250 if BLINK_SLEEP_250MS
+    default 500 if BLINK_SLEEP_500MS
+    default 1000 if BLINK_SLEEP_1000MS
+    default 0
+
+
+menuconfig Advanced_LED_Settings
+    bool "Advanced LED Settings"
+    default y
+
+if Advanced_LED_Settings
+config LED_BRIGHTNESS
+    int "LED brightness (0-100)"
+    default 1
+    range 0 100
+
+config LED_FADE_DURATION_MS
+    int "Fade duration (ms)"
+    default 0
+    range 0 5000
+
+menu "Expert Settings"
+visible if Advanced_LED_Settings
+config LED_DEBUG
+    bool "Enable LED debugging"
+
+config Custom_Blink_Pattern
+    bool "Custom Blink Pattern"
+endmenu
+
+endif # Advanced_LED_Settings
+
+endif # LED_SUBSYSTEM
+
+
+source "Kconfig.zephyr"
