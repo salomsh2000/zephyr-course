@@ -1,11 +1,12 @@
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <stdio.h>
 
 //#define SLEEP_TIME_MS 1000
 /* The devicetree node identifier for the "led0" alias. */
-//#define LED_NODE DT_NODELABEL(yellow_led)
-#define LED_NODE DT_ALIAS(app_led)
+#define LED_NODE DT_NODELABEL(green_led_2)
+//#define LED_NODE DT_ALIAS(app_led)
 
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED_NODE, gpios);
 
@@ -24,7 +25,11 @@ int main(void)
 
         led_state = !led_state;
         LOG_INF("LED state: %s", led_state ? "ON" : "OFF");
+        printf("Hello World! %s\n", CONFIG_BOARD_TARGET);
         k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
     }
+
+    
+
     return 0;
 }

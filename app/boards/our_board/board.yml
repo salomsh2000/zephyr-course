@@ -1,0 +1,6 @@
+board:
+  name: our_board
+  full_name: Nucleo F103RB
+  vendor: st
+  socs:
+    - name: stm32f103xb
