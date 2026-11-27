@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Drives an on-board LED.
+  sensor_sample_fetch() turns the LED on,
+  sensor_channel_get() turns the LED off.
+
+compatible: "our,driver"
+
+include: sensor-device.yaml
+
+properties:
+  led-gpios:
+    type: phandle-array
+    required: true
+    description: GPIO pin

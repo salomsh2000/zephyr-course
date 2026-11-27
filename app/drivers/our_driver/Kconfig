@@ -1,0 +1,8 @@
+menuconfig OUR_DRIVER
+	bool "Our LED sensor driver"
+	default y
+	depends on DT_HAS_OUR_DRIVER_ENABLED
+	depends on SENSOR
+	select GPIO
+	help
+	  Enable the our,driver LED sensor driver.

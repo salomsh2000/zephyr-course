@@ -60,5 +60,5 @@ endif # Advanced_LED_Settings
 
 endif # LED_SUBSYSTEM
 
-
+rsource "drivers/our_driver/KConfig"
 source "Kconfig.zephyr"
