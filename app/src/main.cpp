@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <zephyr/device.h>
 #include <zephyr/drivers/sensor.h>
+#include <our_driver.h>
 
 
 static const struct device *const led_sensor = DEVICE_DT_GET(DT_NODELABEL(our_driver0));
@@ -26,12 +27,29 @@ int main(void)
 }
 
     while (1) {
-        sensor_sample_fetch(led_sensor);                         // LED on
-        k_msleep(500);
+        sensor_sample_fetch(led_sensor);                         // LED on (on_count++)
+
+        /* Extension API: read the counter from the driver's data struct */
+        uint32_t count;
+        if (our_driver_get_on_count(led_sensor, &count) < 0) {
+            LOG_ERR("get_on_count failed");
+            return 0;
+        }
+        LOG_INF("LED ON,  count: %u", count);                   // printed as the LED lights up
+        k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
 
         sensor_channel_get(led_sensor, SENSOR_CHAN_ALL, &val);   // LED off
-        LOG_INF("LED was %s", val.val1 ? "ON" : "OFF");
-        k_msleep(500);
+        LOG_INF("LED OFF");                                      // printed as the LED goes dark
+        k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
+
+        /* Extension API: change the counter in the driver's data struct */
+        if (count >= 5) {
+            if (our_driver_set_on_count(led_sensor, 0) < 0) {
+                LOG_ERR("set_on_count failed");
+                return 0;
+            }
+            LOG_INF("Count reset to 0");
+        }
     }
     // block for previous task
     /*bool led_state = true;
