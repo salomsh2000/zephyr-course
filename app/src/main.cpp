@@ -20,37 +20,38 @@ LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
 int main(void)
 {
-    struct sensor_value val;
+    /* struct sensor_value val;
 
     if (!device_is_ready(led_sensor)) {
     return 0;   // init failed
-}
+} */
 
-    while (1) {
+    /* while (1) {
         sensor_sample_fetch(led_sensor);                         // LED on (on_count++)
 
         /* Extension API: read the counter from the driver's data struct */
-        uint32_t count;
+       /*  uint32_t count;
         if (our_driver_get_on_count(led_sensor, &count) < 0) {
             LOG_ERR("get_on_count failed");
             return 0;
-        }
-        LOG_INF("LED ON,  count: %u", count);                   // printed as the LED lights up
+        } */
+       /*  LOG_INF("LED ON,  count: %u", count);                   // printed as the LED lights up
         k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
 
         sensor_channel_get(led_sensor, SENSOR_CHAN_ALL, &val);   // LED off
         LOG_INF("LED OFF");                                      // printed as the LED goes dark
-        k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
+        k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS); */
 
         /* Extension API: change the counter in the driver's data struct */
-        if (count >= 5) {
+        /* if (count >= 5) {
             if (our_driver_set_on_count(led_sensor, 0) < 0) {
                 LOG_ERR("set_on_count failed");
                 return 0;
             }
             LOG_INF("Count reset to 0");
-        }
-    }
+        } */
+    
+
     // block for previous task
     /*bool led_state = true;
 
