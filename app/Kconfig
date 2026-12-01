@@ -11,11 +11,14 @@ choice
 config BLINK_SLEEP_250MS
     bool "250ms (Fast)"
 
+config BLINK_SLEEP_500MS
+    bool "500ms (Medium)"
+
 config BLINK_SLEEP_1000MS
     bool "1s (Normal)"
-    
+
 config BLINK_SLEEP_2000MS
-    bool "2000s (Slow)"
+    bool "2s (Slow)"
 
 endchoice
 
@@ -24,7 +27,7 @@ config BLINK_SLEEP_TIME_MS
     default 250 if BLINK_SLEEP_250MS
     default 500 if BLINK_SLEEP_500MS
     default 1000 if BLINK_SLEEP_1000MS
-    default 0
+    default 2000 if BLINK_SLEEP_2000MS
 
 
 menuconfig Advanced_LED_Settings
